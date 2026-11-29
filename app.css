@@ -374,3 +374,6 @@ button,summary,a { touch-action:manipulation; }
 
 .model-choice {display:grid; gap:.4rem; margin:1rem 0; font-weight:600;}
 .model-choice select {width:100%; font:inherit; padding:.6rem; border-radius:.4rem;}
+
+.panel-diagram { display:block; width:100%; max-width:32rem; height:auto; background:white; border-radius:.4rem; }
+.panel-keys { max-width:17rem; }

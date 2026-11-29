@@ -498,12 +498,17 @@
       '</div>';
 
     /* расширенные данные из PDF (если загружены) */
-    var details = state.liftId === "schindler3300" && window.CODE_DETAILS && window.CODE_DETAILS[codeText];
+    var detailTable = state.liftId === "schindler3300" ? window.CODE_DETAILS : byId[state.liftId].codeDetails;
+    var details = detailTable && detailTable[codeText];
     if (details) {
       if (details.causes && details.causes.length) {
         html += '<div class="code-modal-section"><h3>Причины</h3><ul>' +
           details.causes.map(function (c) { return '<li>' + esc(c) + '</li>'; }).join("") +
           '</ul></div>';
+      }
+      if (details.checks) {
+        html += '<div class="code-modal-section"><h3>Что проверить</h3><ul>' +
+          details.checks.map(function (check) { return '<li>' + esc(check) + '</li>'; }).join("") + '</ul></div>';
       }
       if (details.actions && details.actions.length) {
         html += '<div class="code-modal-section"><h3>Действия для устранения</h3><ul>' +

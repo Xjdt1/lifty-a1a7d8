@@ -1,10 +1,14 @@
 /* Офлайн-кэш справочника. При изменении файлов увеличить номер CACHE. */
-var CACHE = "lift-v24";
+var CACHE = "lift-v25";
 var ASSETS = [
   "./",
   "index.html",
   "app.css",
   "app.js",
+  "panels/5500-display.png",
+  "panels/5500-panel.png",
+  "panels/hydro-display.png",
+  "panels/hydro-panel.png",
   "data.js",
   "details.js",
   "equipment.js",
