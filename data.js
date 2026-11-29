@@ -2879,7 +2879,7 @@ window.LIFTS = [
   sources: [],
   codeGroups: [],
   sections: [
-    { id: "library-0", title: "Документация", html: "<p>Документы гидравлической системы включают руководство Blain.</p>" }
+    { id: "library-0", title: "Документация", html: "<p>В архивном описании Doppler упоминается руководство Blain. Модель клапана и редакция руководства не указаны.</p><p><a href=\"https://blain.de/service/service-documents-download/\" target=\"_blank\" rel=\"noopener\">Открыть каталог технических документов Blain</a></p>" }
   ]
 },
 {

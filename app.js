@@ -267,13 +267,13 @@
       '<div class="callout safety">Смотреть экран и журнал — безопасно. Сброс, настройку и особые режимы делает только электромеханик с допуском к этому лифту.</div>' +
       (l.note ? '<div class="callout info">' + esc(l.note) + "</div>" : "");
 
-    function section(id, title, content) {
-      return '<section class="card lift-group" id="' + id + '"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-' + id + '">' +
-        esc(title) + '</button></h2><div class="group-panel" id="panel-' + id + '" inert><div class="section-clip"><div class="section-content">' +
+    function section(id, title, content, expanded) {
+      return '<section class="card lift-group" id="' + id + '"><h2><button type="button" class="group-toggle" aria-expanded="' + Boolean(expanded) + '" aria-controls="panel-' + id + '">' +
+        esc(title) + '</button></h2><div class="group-panel" id="panel-' + id + '"' + (expanded ? '' : ' inert') + '><div class="section-clip"><div class="section-content">' +
         content + '</div></div></div></section>';
     }
     l.sections.forEach(function (s) {
-      html += section("s-" + s.id, s.title, s.html);
+      html += section("s-" + s.id, s.title, s.html, l.sections.length === 1 && !l.codeGroups.length);
     });
     l.codeGroups.forEach(function (g, gi) {
       var rows = g.items.map(function (it) {
