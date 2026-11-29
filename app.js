@@ -2,18 +2,38 @@
   "use strict";
 
   var LIFTS = window.LIFTS || [];
-  var VERSION = "29.11.2026";
+  var VERSION = "30.11.2026";
   var byId = {};
   LIFTS.forEach(function (l) { byId[l.id] = l; });
 
   var GROUPS = [
-    { id: "foreign", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z", title: "Иностранные", ids: ["schindler3300", "otis-gen2", "arkel", "doppler", "hidral", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
+    { id: "foreign", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z", title: "Иностранные", ids: ["schindler3300", "schindler5500", "otis-gen2", "otis-premier", "otis2000vf", "kone-lce", "kone-kce", "arkel", "arkel-arcode", "doppler", "hidral", "hidral-mih", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
     { id: "domestic", icon: "M3 21h18 M4 21V10l5 3V9l5 3V7h4l2 14 M7 17h1m3 0h1m3 0h1", title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
-    { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320"] },
-    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14 M8 6v6m4-6v6m4-6v6 M16 12v5c0 5-6 5-6 1", title: "Лебёдки", ids: [], empty: "Материалы по лебёдкам пока не добавлены." },
-    { id: "hydraulics", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8 M5 17H2m17-4h3", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics"] },
-    { id: "dispatch", icon: "M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-4 M3 12h4v6H3z M17 12h4v6h-4z", title: "Диспетчерская связь", ids: ["ob"] }
+    { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-glide", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320", "yaskawa-l1000v"] },
+    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14 M8 6v6m4-6v6m4-6v6 M16 12v5c0 5-6 5-6 1", title: "Лебёдки", ids: ["otis-machines", "otis-13vtr", "otis-bomco", "xaf", "getm-hf", "dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"] },
+    { id: "hydraulics", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8 M5 17H2m17-4h3", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics", "schindler-hydro"] },
+    { id: "dispatch", icon: "M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-4 M3 12h4v6H3z M17 12h4v6h-4z", title: "Диспетчерская связь", ids: ["ob"] },
+    { id: "groups", icon: "M3 4h7v6H3z M14 4h7v6h-7z M8 15h8v6H8z M6 10v3h12v-3m-6 3v2", title: "Групповое управление", ids: ["otis-compass"] },
+    { id: "platforms", icon: "M3 17h18v3H3z M5 17V4m14 13V4 M9 14h6V9H9z", title: "Грузовые платформы", ids: ["hidral-eh"] },
+    { id: "sensors", icon: "M4 4h16v16H4z M6 12h3l2-5 3 10 2-5h2", title: "Датчики и позиционирование", ids: ["heidenhain-1300", "otis-prs2"] },
+    { id: "weighing", icon: "M3 19h18v2H3z M6 17l2-9h8l2 9z M10 8V6a2 2 0 0 1 4 0v2", title: "Контроль загрузки", ids: ["micelect-cab800"] }
   ];
+  var families = [
+    ["schindler3300", "schindler5500", "schindler-hydro"],
+    ["otis-gen2", "otis-premier", "otis2000vf"],
+    ["hidral", "hidral-mih", "hidral-eh", "hidral-hydraulics"],
+    ["kone-lce", "kone-kce"],
+    ["dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"]
+  ];
+
+  function modelPicker(lift) {
+    var family = families.find(function (ids) { return ids.includes(lift.id); });
+    if (!family) return "";
+    return '<label class="model-choice">Модель или исполнение<select id="model-choice">' +
+      family.map(function (id) {
+        return '<option value="' + id + '"' + (id === lift.id ? " selected" : "") + '>' + esc(byId[id].name) + '</option>';
+      }).join("") + '</select></label>';
+  }
   var BADGE = {
     schindler3300: "Sch", "otis-gen2": "Otis", "otis-drive": "Otis", "nku-mppl": "НКУ",
     "abb-acsm1": "ABB", "schindler-fc": "FC", "varidor-15": "V15", "buad-4-25": "БУАД",
@@ -259,7 +279,7 @@
     var back = '<a class="bar-btn" href="#/">' + ICON_BACK + "Лифты</a>";
     var html = bar(back, l.name) + '<main class="wrap">' +
       '<div class="lift-head"><h1>' + esc(l.name) + "</h1><p>" + esc(l.board) + " · " + esc(l.where) + "</p></div>" +
-      '<div class="lift-tools"><label class="search">' + ICON_SEARCH +
+      modelPicker(l) + '<div class="lift-tools"><label class="search">' + ICON_SEARCH +
       '<input id="lq" type="search" placeholder="Найти в ' + esc(l.name.split(" (")[0]) + ': код или слово" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search">' +
       '<button class="clear" id="lqClear" aria-label="Очистить" hidden>✕</button></label>' +
       '</div>' +
@@ -296,6 +316,8 @@
     }
     app.innerHTML = html + "</div>" + footer() + "</main>";
     bindGroups();
+    var picker = document.getElementById("model-choice");
+    if (picker) picker.addEventListener("change", function () { location.hash = "/l/" + picker.value; });
     app.querySelectorAll(".manual").forEach(function (entry) {
       entry.addEventListener("toggle", function () {
         var box = entry.querySelector("[data-file]");

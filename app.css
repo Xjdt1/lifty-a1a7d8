@@ -371,3 +371,6 @@ button,summary,a { touch-action:manipulation; }
 
 .manual summary { cursor:pointer; padding:.7rem 0; }
 .manual iframe { width:100%; height:70vh; border:0; }
+
+.model-choice {display:grid; gap:.4rem; margin:1rem 0; font-weight:600;}
+.model-choice select {width:100%; font:inherit; padding:.6rem; border-radius:.4rem;}
