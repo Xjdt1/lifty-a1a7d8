@@ -282,13 +282,30 @@
       html += section("g-" + gi, g.title, (g.note ? '<p class="group-note">' + esc(g.note) + "</p>" : "") +
         '<div class="codes" id="codes-' + gi + '">' + rows + "</div>");
     });
-    if (l.sources.length) {
-      html += section("sources", "Источники", "<ul>" + l.sources.map(function (s) {
+    var manuals = l.sources.filter(function (source) { return source.file; });
+    if (manuals.length) {
+      html += section("manuals", "Руководства", manuals.map(function (source) {
+        return '<details class="manual"><summary>' + esc(source.t) + '</summary><div data-file="' + esc(source.file) + '"></div></details>';
+      }).join(""), true);
+    }
+    var references = l.sources.filter(function (source) { return source.u; });
+    if (references.length) {
+      html += section("sources", "Источники", "<ul>" + references.map(function (s) {
         return '<li><a href="' + esc(s.u) + '" target="_blank" rel="noopener">' + esc(s.t) + "</a></li>";
       }).join("") + "</ul>");
     }
     app.innerHTML = html + "</div>" + footer() + "</main>";
     bindGroups();
+    app.querySelectorAll(".manual").forEach(function (entry) {
+      entry.addEventListener("toggle", function () {
+        var box = entry.querySelector("[data-file]");
+        if (!entry.open || box.firstChild) return;
+        var frame = document.createElement("iframe");
+        frame.title = entry.querySelector("summary").textContent;
+        frame.src = "reader.html#" + box.dataset.file;
+        box.appendChild(frame);
+      });
+    });
 
     /* поиск внутри лифта: результаты вместо содержимого, нажатие — переход к месту */
     var lq = document.getElementById("lq");

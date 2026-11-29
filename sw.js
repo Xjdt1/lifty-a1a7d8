@@ -1,5 +1,5 @@
 /* Офлайн-кэш справочника. При изменении файлов увеличить номер CACHE. */
-var CACHE = "lift-v19";
+var CACHE = "lift-v20";
 var ASSETS = [
   "./",
   "index.html",
@@ -7,6 +7,30 @@ var ASSETS = [
   "app.js",
   "data.js",
   "details.js",
+  "reader.html",
+  "vendor/pdfjs/pdf.min.mjs",
+  "vendor/pdfjs/pdf.worker.min.mjs",
+  "docs/abb-acsm1-0.pdf",
+  "docs/blain-ev-kv-spare-parts_ru.pdf",
+  "docs/blain-ev_adjust_ru.pdf",
+  "docs/blain-ev_ru.pdf",
+  "docs/blain-ev_trouble-ru.pdf",
+  "docs/blain-kv_adjust_ru.pdf",
+  "docs/blain-kv_ru.pdf",
+  "docs/nku-mppl-0.pdf",
+  "docs/nku-mppl-1.pdf",
+  "docs/schindler3300-1.pdf",
+  "docs/shk6000-0.pdf",
+  "docs/shk6000-1.pdf",
+  "docs/shulm-0.pdf",
+  "docs/shulm-1.pdf",
+  "docs/uel-0.pdf",
+  "docs/uel-1.pdf",
+  "docs/uel-2.pdf",
+  "docs/ukl-0.pdf",
+  "docs/ul-0.pdf",
+  "docs/ul-1.pdf",
+
   "manifest.webmanifest",
   "icons/icon-192.png",
   "icons/icon-512.png",
@@ -37,7 +61,7 @@ self.addEventListener("activate", function (e) {
 self.addEventListener("fetch", function (e) {
   var req = e.request;
   if (req.method !== "GET" || new URL(req.url).origin !== self.location.origin) return;
-  var key = req.mode === "navigate" ? "index.html" : req;
+  var key = req.mode === "navigate" && new URL(req.url).pathname === new URL(self.registration.scope).pathname ? "index.html" : req;
   e.respondWith(caches.open(CACHE).then(function (cache) {
     return cache.match(key, { ignoreSearch: true }).then(function (cached) {
       var net = fetch(req, { cache: "no-cache" }).then(function (res) {

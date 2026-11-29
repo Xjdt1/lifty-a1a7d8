@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Просмотр документа</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eee;color:#161616;font:16px system-ui}nav{position:sticky;top:0;display:flex;align-items:center;gap:.4em;padding:.45em;background:white;flex-wrap:wrap}button,input{font:inherit;padding:.35em}input{width:4.5em}canvas{display:block;width:100%;height:auto;background:white}p{padding:0 .6em}
+</style>
+<nav aria-label="Страницы"><button id="prev" aria-label="Предыдущая страница">←</button><label>Стр. <input id="num" type="number" min="1" value="1"></label><span id="count"></span><button id="next" aria-label="Следующая страница">→</button></nav>
+<p id="status" role="status">Загрузка документа…</p><canvas id="sheet" aria-label="Страница документа"></canvas>
+<script type="module">
+import {getDocument, GlobalWorkerOptions} from './vendor/pdfjs/pdf.min.mjs';
+GlobalWorkerOptions.workerSrc = './vendor/pdfjs/pdf.worker.min.mjs';
+const file = location.hash.slice(1);
+let doc, pageNumber = 1;
+async function showPage(number) {
+  prev.disabled = next.disabled = num.disabled = true;
+  statusBox.hidden = false;
+  try {
+    const page = await doc.getPage(number);
+    const view = page.getViewport({scale:1});
+    const viewport = page.getViewport({scale:Math.min(1800, Math.max(1000, innerWidth * devicePixelRatio))/view.width});
+    sheet.width = viewport.width;
+    sheet.height = viewport.height;
+    await page.render({canvasContext:sheet.getContext('2d'), viewport}).promise;
+    pageNumber = number;
+    num.value = number;
+    statusBox.hidden = true;
+  } catch {
+    statusBox.textContent = 'Не удалось показать страницу.';
+  } finally {
+    prev.disabled = pageNumber === 1;
+    next.disabled = pageNumber === doc.numPages;
+    num.disabled = false;
+  }
+}
+const statusBox = document.getElementById('status');
+prev.onclick = () => showPage(pageNumber - 1);
+next.onclick = () => showPage(pageNumber + 1);
+num.onchange = () => showPage(Math.max(1, Math.min(doc.numPages, parseInt(num.value,10) || 1)));
+prev.disabled = next.disabled = num.disabled = true;
+try {
+  if (!/^[a-z0-9_-]+\.pdf$/.test(file)) throw Error();
+  doc = await getDocument({url:'docs/'+file, isEvalSupported:false, disableRange:true}).promise;
+  num.max = doc.numPages;
+  count.textContent = 'из '+doc.numPages;
+  await showPage(1);
+} catch {
+  statusBox.textContent = 'Не удалось открыть документ.';
+}
+</script></html>

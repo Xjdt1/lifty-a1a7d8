@@ -11,7 +11,7 @@ window.LIFTS = [
   tags: ["schindler", "шиндлер", "3300", "sem", "sdic", "fermator"],
   sources: [
     { t: "Schindler 3100/3300/6300. Руководство владельца J 43402603, 2017: раздел «Error Codes», стр. 99–167", u: "https://www.manualslib.com/manual/1658715/Schindler-3100.html?page=99" },
-    { t: "Schindler 3300 Control System Training, REV 0.3.5, KONE, 2017", u: "http://www.firstchroniclesproductions.com/desk_top/dropbox/3300%20_Control_System_Basics/3300%20Control%20System%20Basics%20REV%200.3.5.pdf" },
+    { t: "Schindler 3300 Control System Training, REV 0.3.5, KONE, 2017", u: "http://www.firstchroniclesproductions.com/desk_top/dropbox/3300%20_Control_System_Basics/3300%20Control%20System%20Basics%20REV%200.3.5.pdf", file: "schindler3300-1.pdf" },
     { t: "Schindler SCH-3300 Rel.4", u: "https://pdfcoffee.com/schindler-sch-3300-rel4-pdf-free.html" },
     { t: "Elevator Forum: Schindler 3300AP error", u: "https://www.vatortrader.com/forums/ubbthreads.php?ubb=showflat&Number=35151" }
   ],
@@ -1154,7 +1154,7 @@ window.LIFTS = [
   where: "Шкаф управления в машинном помещении",
   tags: ["укл", "кмз", "карачаровский", "мпу", "щлз", "млм", "отечественный"],
   sources: [
-    { t: "КМЗ. Устройство управления лифтом с регулируемым приводом серии УКЛ. Руководство по эксплуатации АЕИГ.656353.039-17.2 РЭ, 2002", u: "https://liftformat.ru/f/ukl_kmz.pdf" }
+    { t: "КМЗ. Устройство управления лифтом с регулируемым приводом серии УКЛ. Руководство по эксплуатации АЕИГ.656353.039-17.2 РЭ, 2002", u: "https://liftformat.ru/f/ukl_kmz.pdf", file: "ukl-0.pdf" }
   ],
   note: "Устройство Карачаровского механического завода, ставится на лифты разных заводов. Если на шкафу написано УЛ — смотрите раздел «УЛ»: функции те же, часть кодов отличается.",
   sections: [{"id":"library","title":"Материалы ЛИФТЫ(1)","html":"<p>Документ ukl_kmz находится в папке УЛ и относится к УКЛ КМЗ.</p>"},
@@ -1258,8 +1258,8 @@ window.LIFTS = [
   where: "Шкаф управления в машинном помещении",
   tags: ["ул", "пу-3", "пу3", "мэл", "млм", "щлз", "отечественный"],
   sources: [
-    { t: "Устройство управления лифтами серии УЛ. Руководство по эксплуатации АЕИГ.656353.036 РЭ, 2006", u: "https://naladchik2006.narod.ru/ARHIV/UL.files/FAIDpu3.doc" },
-    { t: "МЭЛ. Лифт пассажирский с устройством управления серии УЛ. 0411ЭМ.34.00.000 РЭ", u: "http://ukl.su/wp-content/uploads/2019/10/0411EM_34_00_000_PE.pdf" }
+    { t: "Устройство управления лифтами серии УЛ. Руководство по эксплуатации АЕИГ.656353.036 РЭ, 2006", u: "https://naladchik2006.narod.ru/ARHIV/UL.files/FAIDpu3.doc", file: "ul-0.pdf" },
+    { t: "МЭЛ. Лифт пассажирский с устройством управления серии УЛ. 0411ЭМ.34.00.000 РЭ", u: "http://ukl.su/wp-content/uploads/2019/10/0411EM_34_00_000_PE.pdf", file: "ul-1.pdf" }
   ],
   note: "Функции почти как у УКЛ, но часть кодов отличается — смотрите таблицу именно для УЛ.",
   sections: [{"id":"library","title":"Материалы ЛИФТЫ(1)","html":"<p>Служебные функции УЛ и документ об устройстве контроля загрузки.</p>"},
@@ -1322,8 +1322,8 @@ window.LIFTS = [
   where: "Шкаф управления в машинном помещении",
   tags: ["шулм", "пкл32", "пкл-32", "щлз", "щербинский", "отечественный"],
   sources: [
-    { t: "Коды аварий ШУЛМ (Кинетик)", u: "https://kinetik.msk.ru/doc/pinfo/shulm_kodi_avariy_red1.pdf" },
-    { t: "Шкаф управления ШУЛМ. Руководство по эксплуатации ИЖТП.656343.008-35 РЭ, 2006", u: "https://kinetik.msk.ru/doc/pinfo/shulm_re008-35_17_08_2006_red1.pdf" }
+    { t: "Коды аварий ШУЛМ (Кинетик)", u: "https://kinetik.msk.ru/doc/pinfo/shulm_kodi_avariy_red1.pdf", file: "shulm-0.pdf" },
+    { t: "Шкаф управления ШУЛМ. Руководство по эксплуатации ИЖТП.656343.008-35 РЭ, 2006", u: "https://kinetik.msk.ru/doc/pinfo/shulm_re008-35_17_08_2006_red1.pdf", file: "shulm-1.pdf" }
   ],
   note: "Коды по программе версии 5.03. Версия видна при включении: «С503».",
   sections: [
@@ -1403,8 +1403,8 @@ window.LIFTS = [
   where: "Шкаф управления в машинном помещении",
   tags: ["нку", "мппл", "нку-мппл", "лира", "бпш", "бпш-2", "бцп", "комплекс", "отечественный"],
   sources: [
-    { t: "НКУ-МППЛ/ЛиРа, контроллер БЦП-2(М). Руководство по диагностическим кодам ХК460.00.00 РЭ4, 2015", u: "http://old.pokomplex.ru/ftp/support/DOCUMENT/PROGRAMMING/Versii/Station/270117(10)/DOC/XK4600000RE4(10)280616%20.pdf" },
-    { t: "НКУ-МППЛ. Каталог-описание ZPK 005, ПО «Комплекс», 2006", u: "https://naladchik2006.narod.ru/ARHIV/MPPL.files/ZPK005.pdf" }
+    { t: "НКУ-МППЛ/ЛиРа, контроллер БЦП-2(М). Руководство по диагностическим кодам ХК460.00.00 РЭ4, 2015", u: "http://old.pokomplex.ru/ftp/support/DOCUMENT/PROGRAMMING/Versii/Station/270117(10)/DOC/XK4600000RE4(10)280616%20.pdf", file: "nku-mppl-0.pdf" },
+    { t: "НКУ-МППЛ. Каталог-описание ZPK 005, ПО «Комплекс», 2006", u: "https://naladchik2006.narod.ru/ARHIV/MPPL.files/ZPK005.pdf", file: "nku-mppl-1.pdf" }
   ],
   note: "Режим параметров описан по каталогу 2006 года. У новых блоков БПШ-2 журнал на 40 событий (ПС/01 — последнее). Порядок кнопок сверяйте со своей версией.",
   sections: [
@@ -1481,9 +1481,9 @@ window.LIFTS = [
   where: "Шкаф управления в машинном помещении",
   tags: ["уэл", "э-лифт", "элифт", "уирф", "цпу", "пк", "контроль 110в", "abb", "acsm1", "бесшунтовой", "отечественный"],
   sources: [
-    { t: "Коды ошибок УЭЛ, функции F1 и F8 (совпадают с наклейкой на двери шкафа)", u: "https://liftodom.ru/f/kody_uel.pdf" },
-    { t: "Э-ЛИФТ. Электропривод и автоматика лифтов с устройством управления серии УЭЛ. УИРФ.484430.042 РЭ, 2025", u: "https://www.e-lift.ru/f/re_m042_v4_btc.pdf" },
-    { t: "Э-ЛИФТ. Служебные функции и коды ошибок для программных блоков УИРФ 467369.063, 2016", u: "https://www.e-lift.ru/f/063.pdf" }
+    { t: "Коды ошибок УЭЛ, функции F1 и F8 (совпадают с наклейкой на двери шкафа)", u: "https://liftodom.ru/f/kody_uel.pdf", file: "uel-0.pdf" },
+    { t: "Э-ЛИФТ. Электропривод и автоматика лифтов с устройством управления серии УЭЛ. УИРФ.484430.042 РЭ, 2025", u: "https://www.e-lift.ru/f/re_m042_v4_btc.pdf", file: "uel-1.pdf" },
+    { t: "Э-ЛИФТ. Служебные функции и коды ошибок для программных блоков УИРФ 467369.063, 2016", u: "https://www.e-lift.ru/f/063.pdf", file: "uel-2.pdf" }
   ],
   note: "На фото шкаф с программным блоком УИРФ 467369.023 от 2013 года. Таблица кодов снята с наклейки на его двери. В блоках с 2016 года часть кодов и функция F8 устроены иначе.",
   sections: [{"id":"library","title":"Материалы ЛИФТЫ(1)","html":"<p>Полное руководство УЭЛ 2018 г., схема УЭЛ и отдельная схема УЭЛ с KEB.</p>"},
@@ -1705,8 +1705,8 @@ window.LIFTS = [
   where: "Узкий шкаф у дверей лифта на этаже (лифт без машинного помещения) или в машинном помещении",
   tags: ["шк6000", "шк 6000", "шк-6000", "цк6000", "цк", "электроимпульс", "электро-импульс", "чебоксары", "без мп", "растормаживание", "эвакуация", "отечественный"],
   sources: [
-    { t: "Электро-Импульс. Руководство по эксплуатации ШК6000 с ПО М3.xxx, 2024", u: "https://el-im.ru/upload/docs_SHK6000/docs_Rykovodstvo/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%BF%D0%BE_%D0%AD%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8_%D1%81_%D0%9F%D0%9E_%D0%9C3.xxx_2024_05_28.pdf" },
-    { t: "Электро-Импульс. Руководство по эксплуатации ШК6000, ПО М1 (старое)", u: "https://el-im.ru/upload/docs_SHK6000/docs_Rykovodstvo/%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B5/%D0%9C1.pdf" },
+    { t: "Электро-Импульс. Руководство по эксплуатации ШК6000 с ПО М3.xxx, 2024", u: "https://el-im.ru/upload/docs_SHK6000/docs_Rykovodstvo/%D0%A0%D1%83%D0%BA%D0%BE%D0%B2%D0%BE%D0%B4%D1%81%D1%82%D0%B2%D0%BE_%D0%BF%D0%BE_%D0%AD%D0%BA%D1%81%D0%BF%D0%BB%D1%83%D0%B0%D1%82%D0%B0%D1%86%D0%B8%D0%B8_%D1%81_%D0%9F%D0%9E_%D0%9C3.xxx_2024_05_28.pdf", file: "shk6000-0.pdf" },
+    { t: "Электро-Импульс. Руководство по эксплуатации ШК6000, ПО М1 (старое)", u: "https://el-im.ru/upload/docs_SHK6000/docs_Rykovodstvo/%D0%A1%D1%82%D0%B0%D1%80%D1%8B%D0%B5/%D0%9C1.pdf", file: "shk6000-1.pdf" },
     { t: "Электро-Импульс. Все документы на ШК6000", u: "https://el-im.ru/product/sistema-upravleniya-shk6000/" }
   ],
   note: "Первая таблица кодов снята с наклейки на двери вашего шкафа: старая прошивка, номера с буквой А. В шкафах с ПО М3 номера другие — для них вторая таблица.",
@@ -2098,7 +2098,7 @@ window.LIFTS = [
   "sources": [
     {
       "t": "ABB · ACSM1 Lift Control Program",
-      "u": "https://library.e.abb.com/public/ab29b4c51c4646a1900ad92d3988cc1c/EN_ACSM1_Lift_Ctrl_FW_B_A4.pdf"
+      "u": "https://library.e.abb.com/public/ab29b4c51c4646a1900ad92d3988cc1c/EN_ACSM1_Lift_Ctrl_FW_B_A4.pdf", file: "abb-acsm1-0.pdf"
     }
   ]
 },
@@ -2876,10 +2876,35 @@ window.LIFTS = [
   board: "Гидравлическая система",
   where: "Библиотека ЛИФТЫ(1)",
   tags: ["doppler", "blain", "гидравлика"],
-  sources: [],
+  sources: [
+    {
+        "t": "Blain EV — техническое описание",
+        "file": "blain-ev_ru.pdf"
+    },
+    {
+        "t": "Blain KV — техническое описание",
+        "file": "blain-kv_ru.pdf"
+    },
+    {
+        "t": "Blain EV — регулировка",
+        "file": "blain-ev_adjust_ru.pdf"
+    },
+    {
+        "t": "Blain KV — регулировка",
+        "file": "blain-kv_adjust_ru.pdf"
+    },
+    {
+        "t": "Blain EV — диагностика",
+        "file": "blain-ev_trouble-ru.pdf"
+    },
+    {
+        "t": "Blain EV и KV — запасные части",
+        "file": "blain-ev-kv-spare-parts_ru.pdf"
+    }
+],
   codeGroups: [],
   sections: [
-    { id: "library-0", title: "Документация", html: "<p>В архивном описании Doppler упоминается руководство Blain. Модель клапана и редакция руководства не указаны.</p><p><a href=\"https://blain.de/service/service-documents-download/\" target=\"_blank\" rel=\"noopener\">Открыть каталог технических документов Blain</a></p>" }
+    { id: "library-0", title: "Документация", html: "<p>В архивном описании Doppler упоминается руководство Blain. Модель клапана и редакция руководства не указаны.</p><p>Ниже доступны русские документы Blain по сериям EV и KV. Выберите серию по маркировке клапана.</p>" }
   ]
 },
 {
