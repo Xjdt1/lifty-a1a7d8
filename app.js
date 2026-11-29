@@ -2,14 +2,17 @@
   "use strict";
 
   var LIFTS = window.LIFTS || [];
-  var VERSION = "26.11.2026";
+  var VERSION = "29.11.2026";
   var byId = {};
   LIFTS.forEach(function (l) { byId[l.id] = l; });
 
   var GROUPS = [
-    { title: "Иностранные", ids: ["schindler3300", "otis-gen2", "arkel", "doppler", "hidral", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
-    { title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift", "ob"] },
-    { title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320"] }
+    { id: "foreign", title: "Иностранные", ids: ["schindler3300", "otis-gen2", "arkel", "doppler", "hidral", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
+    { id: "domestic", title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
+    { id: "drives", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320"] },
+    { id: "winches", title: "Лебёдки", ids: [], empty: "Материалы по лебёдкам пока не добавлены." },
+    { id: "hydraulics", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics"] },
+    { id: "dispatch", title: "Диспетчерская связь", ids: ["ob"] }
   ];
   var BADGE = { schindler3300: "Sch", "otis-gen2": "Otis", ukl: "УКЛ", ul: "УЛ", uel: "УЭЛ", shk6000: "ШК", shulm: "ШУЛМ", "nku-mppl": "МППЛ" };
   var app = document.getElementById("app");
@@ -196,7 +199,7 @@
     state.liftId = null;
     document.title = "Лифты";
     var html = bar("", "") + '<main class="wrap">' +
-      '<h1 class="large-title">Лифты</h1><p class="subtitle">Выберите станцию или привод, чтобы найти ошибку и порядок проверки.</p>' +
+      '<h1 class="large-title">Лифты</h1><p class="subtitle">Выберите оборудование или воспользуйтесь поиском по справочнику.</p>' +
       '<div class="sticky-search"><label class="search">' + ICON_SEARCH +
       '<input id="q" type="search" placeholder="Код ошибки или слово" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(state.query) + '">' +
       '<button class="clear" id="qClear" aria-label="Очистить"' + (state.query ? "" : " hidden") + '>✕</button></label></div>' +
@@ -207,7 +210,12 @@
     }
 
     GROUPS.forEach(function (g) {
-      html += '<section class="station-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="models-' + g.ids[0] + '"><i class="shaft" aria-hidden="true"></i><span>' + esc(g.title) + '</span><small>' + g.ids.length + '</small></button><div class="group-panel" inert id="models-' + g.ids[0] + '"><nav class="list">';
+      html += '<section class="station-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="models-' + g.id + '"><i class="shaft" aria-hidden="true"></i><span>' + esc(g.title) + '</span><small>' + g.ids.length + '</small></button><div class="group-panel" inert id="models-' + g.id + '">';
+      if (!g.ids.length) {
+        html += '<p class="res-count">' + esc(g.empty) + "</p></div></section>";
+        return;
+      }
+      html += '<nav class="list">';
       g.ids.forEach(function (id) {
         var l = byId[id];
         if (!l) return;
