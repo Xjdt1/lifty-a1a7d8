@@ -297,7 +297,7 @@
         content + '</div></div></div></section>';
     }
     l.sections.forEach(function (s) {
-      html += section("s-" + s.id, s.title, s.html, l.sections.length === 1 && !l.codeGroups.length);
+      html += section("s-" + s.id, s.title, s.html, (s.id === "display" && (l.id === "schindler5500" || l.id === "schindler-hydro")) || (l.sections.length === 1 && !l.codeGroups.length));
     });
     l.codeGroups.forEach(function (g, gi) {
       var rows = g.items.map(function (it) {
