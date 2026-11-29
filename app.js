@@ -7,11 +7,11 @@
   LIFTS.forEach(function (l) { byId[l.id] = l; });
 
   var GROUPS = [
-    { id: "foreign", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z", title: "Иностранные", ids: ["schindler3300", "schindler5500", "otis-gen2", "otis-premier", "otis2000vf", "kone-lce", "kone-kce", "arkel", "arkel-arcode", "doppler", "hidral", "hidral-mih", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
+    { id: "foreign", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z", title: "Иностранные", ids: ["schindler", "otis-gen2", "otis-premier", "otis2000vf", "kone-lce", "kone-kce", "arkel", "arkel-arcode", "doppler", "hidral", "hidral-mih", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
     { id: "domestic", icon: "M3 21h18 M4 21V10l5 3V9l5 3V7h4l2 14 M7 17h1m3 0h1m3 0h1", title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
     { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-glide", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320", "yaskawa-l1000v"] },
     { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14 M8 6v6m4-6v6m4-6v6 M16 12v5c0 5-6 5-6 1", title: "Лебёдки", ids: ["otis-machines", "otis-13vtr", "otis-bomco", "xaf", "getm-hf", "dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"] },
-    { id: "hydraulics", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8 M5 17H2m17-4h3", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics", "schindler-hydro"] },
+    { id: "hydraulics", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8 M5 17H2m17-4h3", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics"] },
     { id: "dispatch", icon: "M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-4 M3 12h4v6H3z M17 12h4v6h-4z", title: "Диспетчерская связь", ids: ["ob"] },
     { id: "groups", icon: "M3 4h7v6H3z M14 4h7v6h-7z M8 15h8v6H8z M6 10v3h12v-3m-6 3v2", title: "Групповое управление", ids: ["otis-compass"] },
     { id: "platforms", icon: "M3 17h18v3H3z M5 17V4m14 13V4 M9 14h6V9H9z", title: "Грузовые платформы", ids: ["hidral-eh"] },
@@ -241,6 +241,10 @@
       }
       html += '<nav class="list">';
       g.ids.forEach(function (id) {
+        if (id === "schindler") {
+          html += '<a class="row" href="#/schindler"><span class="ico" aria-hidden="true">Sch</span><span class="main"><span class="t">Schindler</span><span class="s">Выбрать серию лифта</span></span>' + CHEV + '</a>';
+          return;
+        }
         var l = byId[id];
         if (!l) return;
         var b = BADGE[id] || l.name.split(" ")[0].slice(0, 4);
@@ -424,7 +428,17 @@
   function route(force) {
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     var m = h.match(/^l\/([^/]+)(?:\/(.+))?$/);
-    if (m && byId[m[1]]) {
+    if (h === "schindler") {
+      state.liftId = null;
+      document.title = "Schindler";
+      app.innerHTML = bar('<a class="bar-btn" href="#/">' + ICON_BACK + 'Лифты</a>', "Schindler") +
+        '<main class="wrap"><h1>Schindler</h1><h2>Выберите серию лифта</h2><nav class="list">' +
+        families[0].map(function (id) {
+          var item = byId[id];
+          return '<a class="row" href="#/l/' + id + '"><span class="main"><span class="t">' + esc(item.name) + '</span><span class="s">' + esc(item.board) + '</span></span>' + CHEV + '</a>';
+        }).join("") + '</nav></main>';
+      window.scrollTo(0, 0);
+    } else if (m && byId[m[1]]) {
       var anchor = m[2] ? (m[2].indexOf("c-") === 0 ? "c-" + m[2].slice(2).replace(/^(\d+)-(.*)$/, function (_, g, c) { return g + "-" + encodeURIComponent(c); }) : m[2]) : "";
       if (state.liftId !== m[1]) {
         if (state.liftId === null) state.homeScroll = window.scrollY;
