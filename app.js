@@ -7,14 +7,18 @@
   LIFTS.forEach(function (l) { byId[l.id] = l; });
 
   var GROUPS = [
-    { id: "foreign", title: "Иностранные", ids: ["schindler3300", "otis-gen2", "arkel", "doppler", "hidral", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
-    { id: "domestic", title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
-    { id: "drives", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320"] },
-    { id: "winches", title: "Лебёдки", ids: [], empty: "Материалы по лебёдкам пока не добавлены." },
-    { id: "hydraulics", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics"] },
-    { id: "dispatch", title: "Диспетчерская связь", ids: ["ob"] }
+    { id: "foreign", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z", title: "Иностранные", ids: ["schindler3300", "otis-gen2", "arkel", "doppler", "hidral", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
+    { id: "domestic", icon: "M3 21h18 M4 21V10l5 3V9l5 3V7h4l2 14 M7 17h1m3 0h1m3 0h1", title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
+    { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320"] },
+    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14 M8 6v6m4-6v6m4-6v6 M16 12v5c0 5-6 5-6 1", title: "Лебёдки", ids: [], empty: "Материалы по лебёдкам пока не добавлены." },
+    { id: "hydraulics", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8 M5 17H2m17-4h3", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics"] },
+    { id: "dispatch", icon: "M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-4 M3 12h4v6H3z M17 12h4v6h-4z", title: "Диспетчерская связь", ids: ["ob"] }
   ];
-  var BADGE = { schindler3300: "Sch", "otis-gen2": "Otis", ukl: "УКЛ", ul: "УЛ", uel: "УЭЛ", shk6000: "ШК", shulm: "ШУЛМ", "nku-mppl": "МППЛ" };
+  var BADGE = {
+    schindler3300: "Sch", "otis-gen2": "Otis", "otis-drive": "Otis", "nku-mppl": "НКУ",
+    "abb-acsm1": "ABB", "schindler-fc": "FC", "varidor-15": "V15", "buad-4-25": "БУАД",
+    hivd900: "HIVD", n700: "N700", frenic: "Fuji", as320: "AS320", shk6000: "ШК"
+  };
   var app = document.getElementById("app");
   var state = { liftId: null, query: "", homeScroll: 0, liftScroll: 0, findWords: null, offline: false };
 
@@ -210,7 +214,7 @@
     }
 
     GROUPS.forEach(function (g) {
-      html += '<section class="station-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="models-' + g.id + '"><i class="shaft" aria-hidden="true"></i><span>' + esc(g.title) + '</span><small>' + g.ids.length + '</small></button><div class="group-panel" inert id="models-' + g.id + '">';
+      html += '<section class="station-group"><button type="button" class="group-toggle" aria-expanded="false" aria-controls="models-' + g.id + '"><svg class="group-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="' + g.icon + '"/></svg><span>' + esc(g.title) + '</span><small>' + g.ids.length + '</small></button><div class="group-panel" inert id="models-' + g.id + '">';
       if (!g.ids.length) {
         html += '<p class="res-count">' + esc(g.empty) + "</p></div></section>";
         return;
@@ -219,8 +223,8 @@
       g.ids.forEach(function (id) {
         var l = byId[id];
         if (!l) return;
-        var b = BADGE[id] || l.name.slice(0, 2);
-        html += '<a class="row" href="#/l/' + id + '"><span class="ico"' + (b.length >= 4 ? ' style="font-size:.62rem"' : "") + ">" + esc(b) + '</span><span class="main"><span class="t">' +
+        var b = BADGE[id] || l.name.split(" ")[0].slice(0, 4);
+        html += '<a class="row" href="#/l/' + id + '"><span class="ico" aria-hidden="true"' + (b.length >= 4 ? ' style="font-size:.62rem"' : "") + ">" + esc(b) + '</span><span class="main"><span class="t">' +
           esc(l.name) + '</span><span class="s">' + esc(l.board) + "</span></span>" + CHEV + "</a>";
       });
       html += "</nav></div></section>";
