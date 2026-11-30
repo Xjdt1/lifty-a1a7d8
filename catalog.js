@@ -57,4 +57,8 @@
   Object.keys(window.LIFT_VARIANTS).forEach(function (id) {
     if (!window.LIFTS.some(function (lift) { return lift.id === id; })) window.LIFTS.push(window.LIFT_VARIANTS[id]);
   });
+  /* Не показываем неполные карточки: эти системы пока не разобраны до рабочего уровня. */
+  window.LIFTS = window.LIFTS.filter(function (lift) {
+    return lift.id !== "otis-gen2" && lift.id !== "otis2000vf";
+  });
 })();
