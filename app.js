@@ -128,6 +128,7 @@
       var tagHit = l.tags.indexOf(qt) >= 0 || normText(l.name).indexOf(qt) === 0;
       if (!only && ((qt.length >= 3 && liftText.indexOf(qt) >= 0) || tagHit)) out.push({ rank: 2, kind: "lift", lift: l });
       l.codeGroups.forEach(function (g, gi) {
+        if (isDriveSection(g)) return;
         g.items.forEach(function (it) {
           var cn = normCode(it[0]);
           var rank = -1;
@@ -146,6 +147,7 @@
       });
       if (qt.length >= 3) {
         l.sections.forEach(function (s) {
+          if (isDriveSection(s)) return;
           var plain = stripHtml(s.html);
           var pn = normText(s.title + " " + plain);
           if (words.every(function (w) { return pn.indexOf(w) >= 0; })) {
@@ -279,10 +281,11 @@
 
   function mechanicSections(lift) {
     var checklist = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-mechanic">Рабочие вкладки электромеханика</button></h2><div class="group-panel" id="panel-mechanic" inert><div class="section-clip"><div class="section-content">' +
-      '<h3>Идентификация лифта</h3><ul><li>Изготовитель, модель и исполнение</li><li>Адрес объекта, этажность, грузоподъёмность и скорость</li><li>Контроллер, платы, привод, двигатель, дверной привод и версия ПО</li><li>Фото шкафа, табличек, индикации и схем — без публикации персональных данных</li></ul>' +
-      '<h3>Безопасность перед работой</h3><ul><li>Оградить опасную зону и предупредить пользователей</li><li>Проверить режим работы, остановы, цепи безопасности и отсутствие людей в шахте</li><li>Не шунтировать замки, ловители, ограничитель скорости и концевики</li><li>Работы под напряжением и испытания — только по допуску и инструкции конкретного лифта</li></ul>' +
-      '<h3>Диагностика по порядку</h3><ol class="steps"><li>Зафиксировать жалобу и состояние кабины</li><li>Считать код и журнал до сброса</li><li>Проверить питание, цепь безопасности, двери, позиционирование и привод</li><li>Устранить причину, выполнить проверку и записать результат</li></ol>' +
-      '<h3>ТО и журнал объекта</h3><ul><li>Дата, пробег/циклы, выявленный дефект и выполненная работа</li><li>Заменённые детали, серийные номера и причина замены</li><li>Результаты проверки дверей, тормоза, ловителей, ограничителя и связи</li></ul>' +
+      '<h3>Краткий паспорт</h3><ul><li><b>Система:</b> ' + esc(lift.name) + '</li><li><b>Плата/контроллер:</b> ' + esc(lift.board || "уточнить по маркировке") + '</li><li><b>Расположение:</b> ' + esc(lift.where || "уточнить на объекте") + '</li><li><b>Перед работой:</b> сверить маркировку, ревизию ПО и электрическую схему с фактическим лифтом.</li></ul>' +
+      '<h3>Кнопки и органы управления</h3><ul><li>Назначение кнопок зависит от контроллера и версии ПО — сначала откройте вкладку «Кнопки» именно этой системы.</li><li><b>ESC / Выход / CLEAR</b> обычно возвращает на предыдущий экран.</li><li><b>Стрелки / UP / DOWN</b> обычно листают меню и журнал.</li><li><b>OK / ENTER</b> открывает пункт или подтверждает действие. Перед подтверждением проверьте, не запускает ли пункт движение.</li><li>Не нажимать кнопки сброса, записи параметров и специальных режимов без причины и допуска.</li></ul>' +
+      '<h3>Безопасность перед работой</h3><ul><li>Оградить опасную зону и предупредить пользователей.</li><li>Проверить режим работы, остановы, цепи безопасности и отсутствие людей в шахте.</li><li>Не шунтировать замки, ловители, ограничитель скорости и концевики.</li><li>Работы под напряжением и испытания — только по допуску и инструкции конкретного лифта.</li></ul>' +
+      '<h3>Диагностика по порядку</h3><ol class="steps"><li>Зафиксировать жалобу и состояние кабины.</li><li>Считать код и журнал до сброса.</li><li>Проверить питание управления, цепь безопасности, двери и позиционирование.</li><li>Устранить причину, выполнить проверку и записать результат.</li></ol>' +
+      '<h3>ТО и журнал объекта</h3><ul><li>Дата, пробег/циклы, выявленный дефект и выполненная работа.</li><li>Заменённые детали, серийные номера и причина замены.</li><li>Результаты проверки дверей, ловителей, ограничителя и связи.</li></ul>' +
       '</div></div></div></section>';
     var docs = window.DRIVE_LIBRARY ? '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-library">Библиотека документации</button></h2><div class="group-panel" id="panel-library" inert><div class="section-clip"><div class="section-content"><p>Материалы из общей папки Drive сгруппированы по назначению. Открывайте оригинал и сверяйте ревизию документа с вашим лифтом.</p>' +
       window.DRIVE_LIBRARY.map(function (g) { return '<h3>' + esc(g.group) + '</h3><ul>' + g.files.map(function (file) { return '<li>' + esc(file) + '</li>'; }).join('') + '</ul>'; }).join('') +
@@ -311,9 +314,11 @@
         content + '</div></div></div></section>';
     }
     l.sections.forEach(function (s) {
+      if (isDriveSection(s)) return;
       html += section("s-" + s.id, s.title, s.html, (s.id === "display" && (l.id === "schindler5500" || l.id === "schindler-hydro")) || (l.sections.length === 1 && !l.codeGroups.length));
     });
     l.codeGroups.forEach(function (g, gi) {
+      if (isDriveSection(g)) return;
       var rows = g.items.map(function (it) {
         return '<div class="code-row" id="' + codeAnchor(gi, it[0]) + '"><span class="c">' + esc(it[0]) + "</span><span>" + esc(it[1]) + "</span></div>";
       }).join("");
