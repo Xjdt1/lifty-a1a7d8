@@ -294,6 +294,7 @@
           html += '<a class="row" href="#/schindler"><span class="ico" aria-hidden="true">Sch</span><span class="main"><span class="t">Schindler</span><span class="s">Выбрать серию лифта</span></span>' + CHEV + '</a>';
           return;
         }
+        var l = byId[id];
         if (!l) {
           html += '<p class="res-count">Карточка модели ещё не загружена. Обновите приложение с интернетом.</p>';
           return;
