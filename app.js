@@ -8,14 +8,14 @@
 
   var GROUPS = [
     { id: "schindler", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0-0-20z M2 12h20", title: "Schindler", ids: ["schindler", "schindler3300", "schindler5500", "schindler-hydro", "schindler-fc"] },
-    { id: "otis", icon: "M4 5h16v14H4z M8 9h8 M8 13h5", title: "Otis", ids: ["otis-gen2", "otis-premier", "otis2000vf", "otis-drive", "otis-glide", "otis-machines", "otis-13vtr", "otis-bomco", "otis-prs2", "otis-compass"] },
+    { id: "otis", icon: "M4 5h16v14H4z M8 9h8 M8 13h5", title: "Otis", ids: ["otis-gen2", "otis-premier", "otis2000vf", "otis-drive", "otis-glide", "otis-prs2", "otis-compass"] },
     { id: "uel-ul", icon: "M3 4h18v16H3z M7 8h10v8H7z M10 8v8", title: "УЭЛ / УЛ", ids: ["uel", "ul", "ukl"] },
     { id: "domestic", icon: "M3 21h18 M4 21V10l5 3V9l5 3V7h4l2 14", title: "Отечественные системы", ids: ["shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
     { id: "kone", icon: "M4 4h16v16H4z M8 8h8v8H8z", title: "KONE", ids: ["kone-lce", "kone-kce"] },
     { id: "hidral", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8", title: "Hidral / гидравлика", ids: ["hidral", "hidral-mih", "hidral-eh", "hidral-hydraulics", "doppler-hydraulics", "monitor-hydraulics"] },
     { id: "other", icon: "M4 4h16v16H4z M8 8h8v8H8z", title: "Другие системы управления", ids: ["arkel", "arkel-arcode", "doppler", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "ob", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
     { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы и преобразователи", ids: ["abb-acsm1", "varidor-15", "buad-4-25", "hivd900", "n700", "frenic", "as320", "yaskawa-l1000v"] },
-    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14", title: "Лебёдки и тяговые машины", ids: ["xaf", "getm-hf", "dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"] },
+    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14", title: "Лебёдки и тяговые машины", ids: ["otis-machines", "otis-13vtr", "otis-bomco", "xaf", "getm-hf", "dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"] },
     { id: "sensors", icon: "M4 4h16v16H4z M6 12h3l2-5 3 10 2-5h2", title: "Датчики и контроль загрузки", ids: ["heidenhain-1300", "micelect-cab800"] }
   ];
   var families = [

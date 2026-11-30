@@ -1,5 +1,5 @@
 /* Офлайн-кэш справочника. При изменении файлов увеличить номер CACHE. */
-var CACHE = "lift-v32";
+var CACHE = "lift-v33";
 var ASSETS = [
   "./",
   "index.html",
