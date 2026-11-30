@@ -239,7 +239,7 @@
     state.liftId = null;
     document.title = "Заметки";
     var saved = store("lift-notes") || "";
-    app.innerHTML = bar('<a class="bar-btn" href="#/">' + ICON_BACK + "Лифты</a>', "Заметки") +
+    app.innerHTML = bar('<a class="bar-btn" href="#/">' + ICON_BACK + "Лифты</a>", "Заметки") +
       '<main class="wrap notes-page"><section class="card notes-card"><h1>Заметки механика</h1>' +
       '<p class="subtitle">Записывайте ошибки приложения, неточности в расшифровках и пожелания. Текст сохраняется на этом устройстве.</p>' +
       '<textarea id="app-notes" class="notes-area" placeholder="Например:\n• Код 0301 расшифрован неточно\n• Не хватает модели...">' + esc(saved) + '</textarea>' +
