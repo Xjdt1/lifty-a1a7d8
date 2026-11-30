@@ -277,6 +277,19 @@
     window.scrollTo(0, state.homeScroll || 0);
   }
 
+  function mechanicSections(lift) {
+    var checklist = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-mechanic">Рабочие вкладки электромеханика</button></h2><div class="group-panel" id="panel-mechanic" inert><div class="section-clip"><div class="section-content">' +
+      '<h3>Идентификация лифта</h3><ul><li>Изготовитель, модель и исполнение</li><li>Адрес объекта, этажность, грузоподъёмность и скорость</li><li>Контроллер, платы, привод, двигатель, дверной привод и версия ПО</li><li>Фото шкафа, табличек, индикации и схем — без публикации персональных данных</li></ul>' +
+      '<h3>Безопасность перед работой</h3><ul><li>Оградить опасную зону и предупредить пользователей</li><li>Проверить режим работы, остановы, цепи безопасности и отсутствие людей в шахте</li><li>Не шунтировать замки, ловители, ограничитель скорости и концевики</li><li>Работы под напряжением и испытания — только по допуску и инструкции конкретного лифта</li></ul>' +
+      '<h3>Диагностика по порядку</h3><ol class="steps"><li>Зафиксировать жалобу и состояние кабины</li><li>Считать код и журнал до сброса</li><li>Проверить питание, цепь безопасности, двери, позиционирование и привод</li><li>Устранить причину, выполнить проверку и записать результат</li></ol>' +
+      '<h3>ТО и журнал объекта</h3><ul><li>Дата, пробег/циклы, выявленный дефект и выполненная работа</li><li>Заменённые детали, серийные номера и причина замены</li><li>Результаты проверки дверей, тормоза, ловителей, ограничителя и связи</li></ul>' +
+      '</div></div></div></section>';
+    var docs = window.DRIVE_LIBRARY ? '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-library">Библиотека документации</button></h2><div class="group-panel" id="panel-library" inert><div class="section-clip"><div class="section-content"><p>Материалы из общей папки Drive сгруппированы по назначению. Открывайте оригинал и сверяйте ревизию документа с вашим лифтом.</p>' +
+      window.DRIVE_LIBRARY.map(function (g) { return '<h3>' + esc(g.group) + '</h3><ul>' + g.files.map(function (file) { return '<li>' + esc(file) + '</li>'; }).join('') + '</ul>'; }).join('') +
+      '<p><a href="' + esc(window.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener">Открыть общую папку Drive →</a></p></div></div></div></section>' : '';
+    return checklist + docs;
+  }
+
   function renderLift(l) {
     state.liftId = l.id;
     document.title = l.name;
@@ -289,7 +302,8 @@
       '</div>' +
       '<div id="liftResults" hidden></div><div id="liftBody">' +
       '<div class="callout safety">Смотреть экран и журнал — безопасно. Сброс, настройку и особые режимы делает только электромеханик с допуском к этому лифту.</div>' +
-      (l.note ? '<div class="callout info">' + esc(l.note) + "</div>" : "");
+      (l.note ? '<div class="callout info">' + esc(l.note) + "</div>" : "") +
+      mechanicSections(l);
 
     function section(id, title, content, expanded) {
       return '<section class="card lift-group" id="' + id + '"><h2><button type="button" class="group-toggle" aria-expanded="' + Boolean(expanded) + '" aria-controls="panel-' + id + '">' +
