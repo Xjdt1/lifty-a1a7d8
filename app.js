@@ -343,7 +343,7 @@
       '</div></div></div></section>';
     var schindlerTimeline = "";
     if (/schindler/i.test(lift.brand || lift.name)) {
-      schindlerTimeline = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-timeline">Хронология неисправностей Schindler</button></h2><div class="group-panel" id="panel-timeline" inert><div class="section-clip"><div class="section-content"><p>Введите события из журнала по одному на строку. Можно указать время: <code>14:32 0301</code> или <code>0301</code>. Сначала сохраните исходный журнал и не очищайте его.</p><label>Коды событий<textarea id="schindler-events" rows="7" placeholder="14:32 0301&#10;14:33 0316&#10;14:34 0401"></textarea></label><button type="button" class="save-profile" id="analyze-schindler">Построить хронологию</button><div id="schindler-analysis" class="analysis-result"></div></div></div></div></section>';
+      schindlerTimeline = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-timeline">Хронология неисправностей Schindler</button></h2><div class="group-panel" id="panel-timeline" inert><div class="section-clip"><div class="section-content"><p>Введите события из журнала по одному на строку. Можно указать время: <code>14:32 0301</code> или <code>0301</code>. Сначала сохраните исходный журнал и не очищайте его.</p><label>Коды событий<textarea id="schindler-events" rows="7" placeholder="14:32 0301&#10;14:33 0316&#10;14:34 0401"></textarea></label><button type="button" class="save-profile" id="analyze-schindler">Построить хронологию</button><button type="button" class="clear-timeline" id="clear-schindler">Очистить хронологию</button><div id="schindler-analysis" class="analysis-result"></div></div></div></div></section>';
     }
     var identification = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-identification">Идентификация объекта</button></h2><div class="group-panel" id="panel-identification" inert><div class="section-clip"><div class="section-content"><p>Заполните один раз на телефоне. Данные сохраняются только в этом браузере.</p><form id="lift-profile"><label>Адрес/объект<input name="site" autocomplete="street-address" placeholder="Например: ул. Ленина, 10"></label><label>Номер лифта<input name="number" placeholder="Лифт №"></label><label>Маркировка платы или контроллера<input name="controller" placeholder="Перепишите с таблички"></label><label>Ревизия ПО<input name="software" placeholder="Если видна на экране"></label><label>Фото таблички или шкафа<input name="photo" type="file" accept="image/*" capture="environment"></label><img id="profile-photo" class="profile-photo" alt="Фото объекта" hidden><button class="save-profile" type="submit">Сохранить карточку</button><span id="profile-status" class="profile-status"></span></form></div></div></div></section>';
     var docs = window.DRIVE_LIBRARY ? '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-library">Библиотека документации</button></h2><div class="group-panel" id="panel-library" inert><div class="section-clip"><div class="section-content"><p>Материалы сгруппированы по назначению. Сверяйте ревизию документа с вашим лифтом.</p>' + window.DRIVE_LIBRARY.map(function (g) { return '<h3>' + esc(g.group) + '</h3><ul>' + g.files.map(function (file) { return '<li>' + esc(file) + '</li>'; }).join('') + '</ul>'; }).join('') + '<p><a href="' + esc(window.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener">Открыть общую папку Drive →</a></p></div></div></div></section>' : '';
@@ -474,6 +474,14 @@
     });
     var timelineInput = document.getElementById("schindler-events");
     if (timelineInput) { try { timelineInput.value = localStorage.getItem("schindler-timeline-" + l.id) || ""; } catch (e) {} }
+    var clearTimelineButton = document.getElementById("clear-schindler");
+    if (clearTimelineButton) clearTimelineButton.addEventListener("click", function () {
+      var timelineInput = document.getElementById("schindler-events");
+      var resultBox = document.getElementById("schindler-analysis");
+      if (timelineInput) timelineInput.value = "";
+      if (resultBox) resultBox.innerHTML = "";
+      try { localStorage.removeItem("schindler-timeline-" + l.id); } catch (e) {}
+    });
     var picker = document.getElementById("model-choice");
     if (picker) picker.addEventListener("change", function () { location.hash = "/l/" + picker.value; });
     app.querySelectorAll(".manual").forEach(function (entry) {
