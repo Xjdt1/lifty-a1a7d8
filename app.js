@@ -7,16 +7,16 @@
   LIFTS.forEach(function (l) { byId[l.id] = l; });
 
   var GROUPS = [
-    { id: "foreign", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20z M2 12h20 M12 2c-5 5-5 15 0 20 5-5 5-15 0-20z", title: "Иностранные", ids: ["schindler", "otis-gen2", "otis-premier", "otis2000vf", "kone-lce", "kone-kce", "arkel", "arkel-arcode", "doppler", "hidral", "hidral-mih", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
-    { id: "domestic", icon: "M3 21h18 M4 21V10l5 3V9l5 3V7h4l2 14 M7 17h1m3 0h1m3 0h1", title: "Отечественные", ids: ["ukl", "ul", "uel", "shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
-    { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы", ids: ["abb-acsm1", "schindler-fc", "varidor-15", "otis-glide", "otis-drive", "buad-4-25", "hivd900", "n700", "frenic", "as320", "yaskawa-l1000v"] },
-    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14 M8 6v6m4-6v6m4-6v6 M16 12v5c0 5-6 5-6 1", title: "Лебёдки", ids: ["otis-machines", "otis-13vtr", "otis-bomco", "xaf", "getm-hf", "dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"] },
-    { id: "hydraulics", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8 M5 17H2m17-4h3", title: "Гидравлика", ids: ["doppler-hydraulics", "hidral-hydraulics", "monitor-hydraulics"] },
-    { id: "dispatch", icon: "M3 14v-3a9 9 0 0 1 18 0v6a4 4 0 0 1-4 4h-4 M3 12h4v6H3z M17 12h4v6h-4z", title: "Диспетчерская связь", ids: ["ob"] },
-    { id: "groups", icon: "M3 4h7v6H3z M14 4h7v6h-7z M8 15h8v6H8z M6 10v3h12v-3m-6 3v2", title: "Групповое управление", ids: ["otis-compass"] },
-    { id: "platforms", icon: "M3 17h18v3H3z M5 17V4m14 13V4 M9 14h6V9H9z", title: "Грузовые платформы", ids: ["hidral-eh"] },
-    { id: "sensors", icon: "M4 4h16v16H4z M6 12h3l2-5 3 10 2-5h2", title: "Датчики и позиционирование", ids: ["heidenhain-1300", "otis-prs2"] },
-    { id: "weighing", icon: "M3 19h18v2H3z M6 17l2-9h8l2 9z M10 8V6a2 2 0 0 1 4 0v2", title: "Контроль загрузки", ids: ["micelect-cab800"] }
+    { id: "schindler", icon: "M12 2a10 10 0 1 0 0 20 10 10 0 0 0-0-20z M2 12h20", title: "Schindler", ids: ["schindler", "schindler3300", "schindler5500", "schindler-hydro", "schindler-fc"] },
+    { id: "otis", icon: "M4 5h16v14H4z M8 9h8 M8 13h5", title: "Otis", ids: ["otis-gen2", "otis-premier", "otis2000vf", "otis-drive", "otis-glide", "otis-machines", "otis-13vtr", "otis-bomco", "otis-prs2", "otis-compass"] },
+    { id: "uel-ul", icon: "M3 4h18v16H3z M7 8h10v8H7z M10 8v8", title: "УЭЛ / УЛ", ids: ["uel", "ul", "ukl"] },
+    { id: "domestic", icon: "M3 21h18 M4 21V10l5 3V9l5 3V7h4l2 14", title: "Отечественные системы", ids: ["shk6000", "shulm", "nku-mppl", "mel", "metrolift"] },
+    { id: "kone", icon: "M4 4h16v16H4z M8 8h8v8H8z", title: "KONE", ids: ["kone-lce", "kone-kce"] },
+    { id: "hidral", icon: "M5 10h14v11H5z M10 10V3h4v7 M8 3h8", title: "Hidral / гидравлика", ids: ["hidral", "hidral-mih", "hidral-eh", "hidral-hydraulics", "doppler-hydraulics", "monitor-hydraulics"] },
+    { id: "other", icon: "M4 4h16v16H4z M8 8h8v8H8z", title: "Другие системы управления", ids: ["arkel", "arkel-arcode", "doppler", "hyundai", "igv", "kleemann", "liftmaterial", "mitsubishi", "monitor", "ob", "orona", "sigma", "sodimas", "ssl", "step", "sword", "tke", "wittur", "xizi"] },
+    { id: "drives", icon: "M3 4h18v16H3z M5 13c3 0 3-7 7-2s4 5 7 0", title: "Приводы и преобразователи", ids: ["abb-acsm1", "varidor-15", "buad-4-25", "hivd900", "n700", "frenic", "as320", "yaskawa-l1000v"] },
+    { id: "winches", icon: "M5 4v10m14-10v10 M5 6h14M5 12h14", title: "Лебёдки и тяговые машины", ids: ["xaf", "getm-hf", "dab450", "dab530", "daf210", "daf270", "daf290", "daf330", "daf380"] },
+    { id: "sensors", icon: "M4 4h16v16H4z M6 12h3l2-5 3 10 2-5h2", title: "Датчики и контроль загрузки", ids: ["heidenhain-1300", "micelect-cab800"] }
   ];
   var families = [
     ["schindler3300", "schindler5500", "schindler-hydro"],
@@ -81,7 +81,21 @@
     return (a > 0 ? "…" : "") + plain.slice(a, b) + (b < plain.length ? "…" : "");
   }
   function codeAnchor(gi, code) { return "c-" + gi + "-" + encodeURIComponent(normCode(code)); }
-  function store(k, v) { try { if (v === undefined) return localStorage.getItem(k); localStorage.setItem(k, v); } catch (e) { return null; } return null; }
+  function store(k, v) {
+    try {
+      if (v === undefined) return localStorage.getItem(k);
+      localStorage.setItem(k, v);
+      return v;
+    } catch (e) {
+      return null;
+    }
+  }
+
+  /* Разделы с явной пометкой привода можно исключить из общей карточки.
+     Старые записи не имеют этой метки, поэтому по умолчанию ничего не скрываем. */
+  function isDriveSection(section) {
+    return Boolean(section && (section.driveOnly === true || section.kind === "drive"));
+  }
 
   var ICON_SEARCH = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg>';
   var ICON_BACK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg>';
@@ -221,11 +235,42 @@
     });
   }
 
+  function renderNotes() {
+    state.liftId = null;
+    document.title = "Заметки";
+    var saved = store("lift-notes") || "";
+    app.innerHTML = bar('<a class="bar-btn" href="#/">' + ICON_BACK + "Лифты</a>', "Заметки") +
+      '<main class="wrap notes-page"><section class="card notes-card"><h1>Заметки механика</h1>' +
+      '<p class="subtitle">Записывайте ошибки приложения, неточности в расшифровках и пожелания. Текст сохраняется на этом устройстве.</p>' +
+      '<textarea id="app-notes" class="notes-area" placeholder="Например:\n• Код 0301 расшифрован неточно\n• Не хватает модели...">' + esc(saved) + '</textarea>' +
+      '<div class="notes-actions"><button type="button" class="save-profile" id="notes-copy">Скопировать</button><button type="button" class="notes-download" id="notes-download">Скачать заметки</button><span id="notes-status" class="profile-status"></span></div>' +
+      '</section><div class="callout info">Чтобы я исправил эти ошибки в следующем обращении, скачайте заметки и приложите файл или вставьте его содержимое в чат.</div></main>';
+    var area = document.getElementById("app-notes");
+    var status = document.getElementById("notes-status");
+    var save = function () { store("lift-notes", area.value); status.textContent = "Сохранено"; window.clearTimeout(area._statusTimer); area._statusTimer = window.setTimeout(function () { status.textContent = ""; }, 1400); };
+    area.addEventListener("input", save);
+    document.getElementById("notes-copy").addEventListener("click", function () {
+      save();
+      if (navigator.clipboard) navigator.clipboard.writeText(area.value).then(function () { status.textContent = "Скопировано"; });
+    });
+    document.getElementById("notes-download").addEventListener("click", function () {
+      save();
+      var link = document.createElement("a");
+      link.href = URL.createObjectURL(new Blob([area.value], { type: "text/plain;charset=utf-8" }));
+      link.download = "lift-notes.txt";
+      link.click();
+      URL.revokeObjectURL(link.href);
+      status.textContent = "Файл подготовлен";
+    });
+    area.focus();
+  }
+
   function renderHome() {
     state.liftId = null;
     document.title = "Лифты";
     var html = bar("", "") + '<main class="wrap">' +
       '<h1 class="large-title">Лифты</h1><p class="subtitle">Выберите оборудование или воспользуйтесь поиском по справочнику.</p>' +
+      '<a class="notes-link" href="#/notes">📝 Заметки об ошибках приложения</a>' +
       '<div class="sticky-search"><label class="search">' + ICON_SEARCH +
       '<input id="q" type="search" placeholder="Код ошибки или слово" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" value="' + esc(state.query) + '">' +
       '<button class="clear" id="qClear" aria-label="Очистить"' + (state.query ? "" : " hidden") + '>✕</button></label></div>' +
@@ -280,17 +325,28 @@
   }
 
   function mechanicSections(lift) {
-    var checklist = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-mechanic">Рабочие вкладки электромеханика</button></h2><div class="group-panel" id="panel-mechanic" inert><div class="section-clip"><div class="section-content">' +
-      '<h3>Краткий паспорт</h3><ul><li><b>Система:</b> ' + esc(lift.name) + '</li><li><b>Плата/контроллер:</b> ' + esc(lift.board || "уточнить по маркировке") + '</li><li><b>Расположение:</b> ' + esc(lift.where || "уточнить на объекте") + '</li><li><b>Перед работой:</b> сверить маркировку, ревизию ПО и электрическую схему с фактическим лифтом.</li></ul>' +
-      '<h3>Кнопки и органы управления</h3><ul><li>Назначение кнопок зависит от контроллера и версии ПО — сначала откройте вкладку «Кнопки» именно этой системы.</li><li><b>ESC / Выход / CLEAR</b> обычно возвращает на предыдущий экран.</li><li><b>Стрелки / UP / DOWN</b> обычно листают меню и журнал.</li><li><b>OK / ENTER</b> открывает пункт или подтверждает действие. Перед подтверждением проверьте, не запускает ли пункт движение.</li><li>Не нажимать кнопки сброса, записи параметров и специальных режимов без причины и допуска.</li></ul>' +
-      '<h3>Безопасность перед работой</h3><ul><li>Оградить опасную зону и предупредить пользователей.</li><li>Проверить режим работы, остановы, цепи безопасности и отсутствие людей в шахте.</li><li>Не шунтировать замки, ловители, ограничитель скорости и концевики.</li><li>Работы под напряжением и испытания — только по допуску и инструкции конкретного лифта.</li></ul>' +
-      '<h3>Диагностика по порядку</h3><ol class="steps"><li>Зафиксировать жалобу и состояние кабины.</li><li>Считать код и журнал до сброса.</li><li>Проверить питание управления, цепь безопасности, двери и позиционирование.</li><li>Устранить причину, выполнить проверку и записать результат.</li></ol>' +
-      '<h3>ТО и журнал объекта</h3><ul><li>Дата, пробег/циклы, выявленный дефект и выполненная работа.</li><li>Заменённые детали, серийные номера и причина замены.</li><li>Результаты проверки дверей, ловителей, ограничителя и связи.</li></ul>' +
+    var symptoms = [
+      ["Лифт не едет", "Оградите зону. Считайте код и журнал, проверьте режим, STOP и цепь безопасности. Затем проверьте двери и положение кабины. Не сбрасывайте ошибку до записи данных."],
+      ["Двери не закрываются", "Проверьте препятствие, фотозавесу, индикацию замков и привод двери. Сравните состояние передней и задней двери. Не шунтируйте контакты дверей."],
+      ["Кабина не видит этаж", "Запишите положение на дисплее. Проверьте зону двери, датчики позиционирования и последние события журнала. Не выполняйте обучающую поездку без документации этой версии."],
+      ["Сработала цепь безопасности", "Проверьте STOP, крышу кабины, приямок, двери и концевики по схеме. Ищите причину по месту, а не повторяйте сброс."],
+      ["Ошибка после пропадания питания", "Зафиксируйте код и время. Проверьте питание только по схеме и допуску, затем проверьте журнал восстановления."],
+      ["Не работают вызовы", "Проверьте, затронуты ли все этажи или один. Сравните вызов из кабины и с этажа, состояние связи и входов. Запишите плату и адрес узла."]
+    ];
+    var symptomHtml = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-symptoms">Диагностика по симптому</button></h2><div class="group-panel" id="panel-symptoms" inert><div class="section-clip"><div class="section-content"><p>Выберите жалобу — точные коды и режимы берите из карточки ' + esc(lift.name) + '.</p>' + symptoms.map(function (s) { return '<details class="symptom"><summary>' + esc(s[0]) + '</summary><p>' + esc(s[1]) + '</p><p><b>Запишите:</b> код, фото индикации и результат каждой проверки.</p></details>'; }).join('') + '</div></div></div></section>';
+    var checklist = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-mechanic">Общие вкладки механика</button></h2><div class="group-panel" id="panel-mechanic" inert><div class="section-clip"><div class="section-content">' +
+      '<h3>Краткий паспорт</h3><ul><li><b>Система:</b> ' + esc(lift.name) + '</li><li><b>Плата/контроллер:</b> ' + esc(lift.board || "уточнить по маркировке") + '</li><li><b>Расположение:</b> ' + esc(lift.where || "уточнить на объекте") + '</li><li><b>Перед работой:</b> сверить маркировку, ревизию ПО и схему с фактическим лифтом.</li></ul>' +
+      '<h3>Кнопки и органы управления</h3><ul><li>Откройте вкладку «Кнопки» именно этой системы.</li><li><b>ESC / Выход / CLEAR</b> обычно возвращает назад; <b>стрелки / UP / DOWN</b> листают меню.</li><li><b>OK / ENTER</b> подтверждает действие. Проверьте, не запускает ли пункт движение.</li><li>Не использовать сброс, запись параметров и специальные режимы без допуска.</li></ul>' +
+      '<h3>Безопасность перед работой</h3><ul><li>Оградить опасную зону, предупредить пользователей, проверить STOP и отсутствие людей в шахте.</li><li>Не шунтировать замки, ловители, ограничитель скорости и концевики.</li><li>Работы под напряжением и испытания — только по допуску и инструкции конкретного лифта.</li></ul>' +
+      '<h3>ТО и журнал объекта</h3><ul><li>Дата, дефект, работа, заменённая деталь и результат проверки.</li><li>Сохраняйте код и фотографию индикации до сброса.</li></ul>' +
       '</div></div></div></section>';
-    var docs = window.DRIVE_LIBRARY ? '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-library">Библиотека документации</button></h2><div class="group-panel" id="panel-library" inert><div class="section-clip"><div class="section-content"><p>Материалы из общей папки Drive сгруппированы по назначению. Открывайте оригинал и сверяйте ревизию документа с вашим лифтом.</p>' +
-      window.DRIVE_LIBRARY.map(function (g) { return '<h3>' + esc(g.group) + '</h3><ul>' + g.files.map(function (file) { return '<li>' + esc(file) + '</li>'; }).join('') + '</ul>'; }).join('') +
-      '<p><a href="' + esc(window.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener">Открыть общую папку Drive →</a></p></div></div></div></section>' : '';
-    return checklist + docs;
+    var schindlerTimeline = "";
+    if (/schindler/i.test(lift.brand || lift.name)) {
+      schindlerTimeline = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-timeline">Хронология неисправностей Schindler</button></h2><div class="group-panel" id="panel-timeline" inert><div class="section-clip"><div class="section-content"><p>Введите события из журнала по одному на строку. Можно указать время: <code>14:32 0301</code> или <code>0301</code>. Сначала сохраните исходный журнал и не очищайте его.</p><label>Коды событий<textarea id="schindler-events" rows="7" placeholder="14:32 0301&#10;14:33 0316&#10;14:34 0401"></textarea></label><button type="button" class="save-profile" id="analyze-schindler">Построить хронологию</button><div id="schindler-analysis" class="analysis-result"></div></div></div></div></section>';
+    }
+    var identification = '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-identification">Идентификация объекта</button></h2><div class="group-panel" id="panel-identification" inert><div class="section-clip"><div class="section-content"><p>Заполните один раз на телефоне. Данные сохраняются только в этом браузере.</p><form id="lift-profile"><label>Адрес/объект<input name="site" autocomplete="street-address" placeholder="Например: ул. Ленина, 10"></label><label>Номер лифта<input name="number" placeholder="Лифт №"></label><label>Маркировка платы или контроллера<input name="controller" placeholder="Перепишите с таблички"></label><label>Ревизия ПО<input name="software" placeholder="Если видна на экране"></label><label>Фото таблички или шкафа<input name="photo" type="file" accept="image/*" capture="environment"></label><img id="profile-photo" class="profile-photo" alt="Фото объекта" hidden><button class="save-profile" type="submit">Сохранить карточку</button><span id="profile-status" class="profile-status"></span></form></div></div></div></section>';
+    var docs = window.DRIVE_LIBRARY ? '<section class="card lift-group"><h2><button type="button" class="group-toggle" aria-expanded="false" aria-controls="panel-library">Библиотека документации</button></h2><div class="group-panel" id="panel-library" inert><div class="section-clip"><div class="section-content"><p>Материалы сгруппированы по назначению. Сверяйте ревизию документа с вашим лифтом.</p>' + window.DRIVE_LIBRARY.map(function (g) { return '<h3>' + esc(g.group) + '</h3><ul>' + g.files.map(function (file) { return '<li>' + esc(file) + '</li>'; }).join('') + '</ul>'; }).join('') + '<p><a href="' + esc(window.DRIVE_FOLDER_URL) + '" target="_blank" rel="noopener">Открыть общую папку Drive →</a></p></div></div></div></section>' : '';
+    return identification + symptomHtml + schindlerTimeline + checklist + docs;
   }
 
   function renderLift(l) {
@@ -339,6 +395,84 @@
     }
     app.innerHTML = html + "</div>" + footer() + "</main>";
     bindGroups();
+    var profile = document.getElementById("lift-profile");
+    if (profile) {
+      var profileKey = "lift-profile-" + l.id;
+      var savedProfile = null;
+      try { savedProfile = JSON.parse(localStorage.getItem(profileKey) || "null"); } catch (e) {}
+      if (savedProfile) Object.keys(savedProfile).forEach(function (key) { var field = profile.elements[key]; if (field && field.type !== "file") field.value = savedProfile[key] || ""; });
+      var photo = document.getElementById("profile-photo");
+      if (savedProfile && savedProfile.photo) { photo.src = savedProfile.photo; photo.hidden = false; }
+      profile.elements.photo.addEventListener("change", function () {
+        var file = profile.elements.photo.files[0];
+        if (!file) return;
+        var reader = new FileReader();
+        reader.onload = function () { photo.src = reader.result; photo.hidden = false; profile.dataset.photo = reader.result; };
+        reader.readAsDataURL(file);
+      });
+      profile.addEventListener("submit", function (event) {
+        event.preventDefault();
+        var record = {};
+        ["site", "number", "controller", "software"].forEach(function (key) { record[key] = profile.elements[key].value.trim(); });
+        record.photo = profile.dataset.photo || (savedProfile && savedProfile.photo) || "";
+        try { localStorage.setItem(profileKey, JSON.stringify(record)); savedProfile = record; document.getElementById("profile-status").textContent = "Сохранено на этом устройстве"; } catch (e) { document.getElementById("profile-status").textContent = "Не удалось сохранить фото: уменьшите размер файла"; }
+      });
+    }
+    var timelineButton = document.getElementById("analyze-schindler");
+    if (timelineButton) timelineButton.addEventListener("click", function () {
+      var input = document.getElementById("schindler-events").value;
+      var lines = input.split(/\n+/).map(function (line) { return line.trim(); }).filter(Boolean);
+      var resultBox = document.getElementById("schindler-analysis");
+      if (lines.length < 3 || lines.length > 20) {
+        resultBox.innerHTML = '<h3>Нужно от 3 до 20 событий</h3><p>Сейчас введено: <b>' + lines.length + '</b>. Введите события журнала по одному на строку, например <code>14:32 0301</code>.</p>';
+        return;
+      }
+      var events = lines.map(function (line, index) {
+        var m = line.match(/^(?:(\d{1,2}:\d{2}(?::\d{2})?)\s+)?([A-Za-zА-Яа-я0-9][A-Za-zА-Яа-я0-9–-]*)/);
+        return m ? { time: m[1] || ("Запись " + (index + 1)), code: m[2].toUpperCase(), index: index } : null;
+      }).filter(Boolean);
+      if (events.length < 3) {
+        resultBox.innerHTML = '<h3>Не удалось распознать события</h3><p>Нужно минимум 3 строки с кодами, например <code>0301</code> или <code>14:32 0301</code>.</p>';
+        return;
+      }
+      var known = {}, all = [];
+      (lift.codeGroups || []).forEach(function (g) { (g.items || []).forEach(function (item) { known[normCode(item[0]).toUpperCase()] = item[1]; }); });
+      events.forEach(function (e) { e.description = known[normCode(e.code).toUpperCase()] || "Код не найден в выбранной карточке"; all.push(e); });
+      var counts = {};
+      events.forEach(function (e) { counts[e.code] = (counts[e.code] || 0) + 1; });
+      var patterns = [
+        { name: "Двери и замки", codes: /^(03|31|33|34|35|36|37)/, where: "двери кабины и шахты, замки, фотозавеса, привод дверей", base: 0 },
+        { name: "Цепь безопасности и остановы", codes: /^(00?0?2|04?0?1|80|81|82|88|95)/, where: "STOP, цепь безопасности, концевики, приямок и крыша кабины", base: 0 },
+        { name: "Связь плат / контроллера", codes: /^(00?3[678]|23|27|40)/, where: "питание плат, CAN/шина, разъёмы и связь контроллера", base: 0 },
+        { name: "Позиционирование и датчики", codes: /^(02|04|05|06|07|09)/, where: "датчики положения, зона двери, энкодер и магнитные метки", base: 0 },
+        { name: "Питание и восстановление", codes: /^(00?5|62|63|64|65|70|72|74|83)/, where: "питание, автоматы, аккумулятор и события после восстановления", base: 0 }
+      ];
+      patterns.forEach(function (p) { p.base = events.filter(function (e) { return p.codes.test(e.code); }).length; });
+      var matched = patterns.filter(function (p) { return p.base > 0; }).sort(function (a, b) { return b.base - a.base; });
+      var total = matched.reduce(function (sum, p) { return sum + p.base; }, 0);
+      var firstCause = null;
+      for (var ei = 0; ei < events.length && !firstCause; ei++) {
+        firstCause = patterns.find(function (p) { return p.codes.test(events[ei].code); });
+        if (firstCause) firstCause = { pattern: firstCause, event: events[ei] };
+      }
+      var html = '<h3>Результат</h3><p>Событий: <b>' + events.length + '</b>. Порядок строк сохранён как хронология. Вывод ориентировочный — это не диагноз и не замена руководству.</p>';
+      html += '<ol class="timeline">' + all.map(function (e) { return '<li><b>' + esc(e.time) + '</b> <code>' + esc(e.code) + '</code> — ' + esc(e.description) + '</li>'; }).join('') + '</ol>';
+      if (firstCause) html += '<div class="callout info"><b>Возможное первичное событие:</b> ' + esc(firstCause.event.code) + ' (' + esc(firstCause.event.time) + '). Сначала проверьте: ' + esc(firstCause.pattern.where) + '.</div>';
+      if (!matched.length) {
+        html += '<div class="callout info"><b>Группа не определена.</b> Коды не попали в известные диапазоны этой карточки. Ищите полную расшифровку в журнале Schindler и сверяйте ревизию платы.</div>';
+      } else {
+        html += '<h3>Где искать в первую очередь</h3><ol class="diagnosis">' + matched.map(function (p) {
+          return '<li><b>' + esc(p.name) + '</b> — ' + Math.round(p.base / total * 100) + '% событий (' + p.base + ').<br><span>' + esc(p.where) + '.</span></li>';
+        }).join('') + '</ol>';
+      }
+      var repeated = Object.keys(counts).filter(function (code) { return counts[code] > 1; });
+      if (repeated.length) html += '<p class="tip"><b>Повторяются:</b> ' + repeated.map(function (code) { return '<code>' + esc(code) + '</code> × ' + counts[code]; }).join(', ') + '. Ищите первичное событие до повторов.</p>';
+      html += '<p class="callout safety">Не сбрасывайте ошибки и не шунтируйте цепи только по этому расчёту. Сначала сохраните журнал, фото индикации и состояние лифта, затем проверяйте причину по официальному руководству конкретной ревизии.</p>';
+      resultBox.innerHTML = html;
+      try { localStorage.setItem("schindler-timeline-" + lift.id, input); } catch (e) {}
+    });
+    var timelineInput = document.getElementById("schindler-events");
+    if (timelineInput) { try { timelineInput.value = localStorage.getItem("schindler-timeline-" + l.id) || ""; } catch (e) {} }
     var picker = document.getElementById("model-choice");
     if (picker) picker.addEventListener("change", function () { location.hash = "/l/" + picker.value; });
     app.querySelectorAll(".manual").forEach(function (entry) {
@@ -447,7 +581,9 @@
   function route(force) {
     var h = decodeURIComponent(location.hash.replace(/^#\/?/, ""));
     var m = h.match(/^l\/([^/]+)(?:\/(.+))?$/);
-    if (h === "schindler") {
+    if (h === "notes") {
+      renderNotes();
+    } else if (h === "schindler") {
       state.liftId = null;
       document.title = "Schindler";
       app.innerHTML = bar('<a class="bar-btn" href="#/">' + ICON_BACK + 'Лифты</a>', "Schindler") +
