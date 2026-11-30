@@ -436,7 +436,7 @@
         return;
       }
       var known = {}, all = [];
-      (lift.codeGroups || []).forEach(function (g) { (g.items || []).forEach(function (item) { known[normCode(item[0]).toUpperCase()] = item[1]; }); });
+      (l.codeGroups || []).forEach(function (g) { (g.items || []).forEach(function (item) { known[normCode(item[0]).toUpperCase()] = item[1]; }); });
       events.forEach(function (e) { e.description = known[normCode(e.code).toUpperCase()] || "Код не найден в выбранной карточке"; all.push(e); });
       var counts = {};
       events.forEach(function (e) { counts[e.code] = (counts[e.code] || 0) + 1; });
@@ -469,7 +469,7 @@
       if (repeated.length) html += '<p class="tip"><b>Повторяются:</b> ' + repeated.map(function (code) { return '<code>' + esc(code) + '</code> × ' + counts[code]; }).join(', ') + '. Ищите первичное событие до повторов.</p>';
       html += '<p class="callout safety">Не сбрасывайте ошибки и не шунтируйте цепи только по этому расчёту. Сначала сохраните журнал, фото индикации и состояние лифта, затем проверяйте причину по официальному руководству конкретной ревизии.</p>';
       resultBox.innerHTML = html;
-      try { localStorage.setItem("schindler-timeline-" + lift.id, input); } catch (e) {}
+      try { localStorage.setItem("schindler-timeline-" + l.id, input); } catch (e) {}
     });
     var timelineInput = document.getElementById("schindler-events");
     if (timelineInput) { try { timelineInput.value = localStorage.getItem("schindler-timeline-" + l.id) || ""; } catch (e) {} }
