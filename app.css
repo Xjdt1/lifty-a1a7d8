@@ -352,7 +352,8 @@ body { line-height:1.38; }
 .station-group nav {border-radius:0}
 .group-panel { display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows 160ms ease-out, opacity 130ms ease-out; }
 .group-panel nav { min-height:0; overflow:hidden; }
-.group-toggle[aria-expanded="true"] + .group-panel { grid-template-rows:1fr; opacity:1; }
+.group-panel.open { grid-template-rows: 1fr; opacity: 1; }
+.group-panel.open nav { min-height: 0; overflow: hidden; }
 button,summary,a { touch-action:manipulation; }
 
 /* ---------- механик: профиль и диагностика ---------- */

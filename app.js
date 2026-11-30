@@ -229,8 +229,10 @@
     app.querySelectorAll(".group-toggle").forEach(function (button) {
       button.addEventListener("click", function () {
         var open = button.getAttribute("aria-expanded") !== "true";
+        var panel = document.getElementById(button.getAttribute("aria-controls"));
         button.setAttribute("aria-expanded", String(open));
-        document.getElementById(button.getAttribute("aria-controls")).toggleAttribute("inert", !open);
+        panel.classList.toggle("open", open);
+        panel.inert = !open;
       });
     });
   }
@@ -564,7 +566,8 @@
       var panel = document.getElementById(button.getAttribute("aria-controls"));
       panel.style.transition = "none";
       button.setAttribute("aria-expanded", "true");
-      panel.removeAttribute("inert");
+      panel.classList.add("open");
+      panel.inert = false;
       panel.getBoundingClientRect();
       panel.style.transition = "";
     }
